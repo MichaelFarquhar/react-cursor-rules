@@ -1,0 +1,16 @@
+---
+description: React component conventions (JS/TS)
+globs: ["**/*.jsx","**/*.tsx"]
+alwaysApply: true
+---
+
+## React components
+
+- Use **functional components**.
+- Prefer **named exports**: `export const ComponentName = (...) => {}`. Avoid default export.
+- Component names are **PascalCase**.
+- Existing JS components: keep **`.jsx`**.
+- New components: default to **`.tsx`** and follow `react-component-typescript-rules`.
+- **Do not add new comments** when creating components.
+- **Do not delete existing comments** in edited files.
+- When you only need a wrapper, use **empty fragments** `<>...</>` (not `div`, `span`, `React.Fragment`).

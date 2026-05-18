@@ -1,0 +1,18 @@
+---
+description: React component TypeScript rules
+globs: ["**/*.tsx"]
+alwaysApply: true
+---
+
+## React + TypeScript
+
+- Props use **interfaces**: `interface ComponentNameProps { ... }`
+  - Do **not export** the props interface unless required (e.g. reused elsewhere).
+- Do **not** use `React.FC`.
+- Props are usually destructured; if so, type them like:
+  - `export const ComponentName = ({ a, b }: ComponentNameProps) => { ... }`
+- Compound components: type + export like:
+  - `export const Card = CardBase as typeof CardBase & CardCompoundComponent;`
+- Optional props: give a **default** when sensible; avoid unnecessary `?`. Make props required when they should be.
+- Prop interface order: **data first**, **function props last**.
+- Avoid `any` / `unknown` unless truly unavoidable.
